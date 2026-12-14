@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Mashhur oyatlar — Nur{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow reveal">Qur'on</p>
+    <h1 class="reveal">Mashhur oyatlar</h1>
+    <p class="lead reveal">Arabcha matn, o'qilishi, ma'nosi va qisqa izoh.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="stack">
+      {% for ayat in ayats %}
+      <article class="card surah-full ayat-card reveal" id="{{ ayat.slug }}">
+        <div class="surah-head">
+          <div>
+            <p class="eyebrow">{{ ayat.source }}</p>
+            <h2>{{ ayat.title }}</h2>
+          </div>
+          <span class="tag">{{ ayat.note }}</span>
+        </div>
+        <p class="text-label">Arabcha</p>
+        <p class="arabic" dir="rtl" lang="ar">{{ ayat.arabic }}</p>
+        <p class="text-label">O'qilishi</p>
+        <p class="translit">{{ ayat.translit }}</p>
+        <p class="text-label">Ma'nosi</p>
+        <p class="muted">{{ ayat.meaning }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

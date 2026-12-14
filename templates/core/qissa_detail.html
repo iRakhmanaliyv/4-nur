@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}{{ story.title }} — Nur{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow reveal">Qissa</p>
+    <h1 class="reveal">{{ story.title }}</h1>
+    {% if story.source %}<p class="lead reveal">Manba: {{ story.source }}</p>{% endif %}
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap prose reveal">
+    {{ story.body|linebreaks }}
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <a class="btn btn-ghost" href="{% url 'core:qissalar' %}">Barcha qissalar</a>
+  </div>
+</section>
+{% endblock %}

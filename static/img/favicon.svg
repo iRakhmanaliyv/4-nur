@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Nur">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="78%">
+      <stop offset="0" stop-color="#123328"/>
+      <stop offset="1" stop-color="#050a08"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="16" y1="12" x2="50" y2="54" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f4d99b"/>
+      <stop offset=".55" stop-color="#d8b26a"/>
+      <stop offset="1" stop-color="#a97d36"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#bg)"/>
+  <rect x="1" y="1" width="62" height="62" rx="15" fill="none" stroke="#d8b26a" stroke-opacity=".28"/>
+  <circle cx="31" cy="33" r="17" fill="url(#gold)" filter="url(#glow)"/>
+  <circle cx="38.5" cy="27.5" r="15.5" fill="#07100d"/>
+  <path d="M46 14.5l1.7 5.2 5.2 1.7-5.2 1.7-1.7 5.2-1.7-5.2-5.2-1.7 5.2-1.7z" fill="#f4d99b"/>
+  <circle cx="48.5" cy="43" r="2.3" fill="#3ecf9a"/>
+</svg>

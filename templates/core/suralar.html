@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Suralar — Nur{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow reveal">Yodlash</p>
+    <h1 class="reveal">Suralar</h1>
+    <p class="lead reveal">38 sura: Juz Amma va namozda o'qiladigan suralar. Har birida arabcha matn, o'qilishi va ma'nosi.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="stack">
+      {% for surah in surahs %}
+      <article class="card surah-full reveal">
+        <div class="surah-head">
+          <h2>{{ surah.name }}</h2>
+          <span class="tag">{{ surah.note }}</span>
+        </div>
+        <p class="text-label">Arabcha</p>
+        <p class="arabic" dir="rtl" lang="ar">{% for line in surah.arabic %}{{ line }}<br>{% endfor %}</p>
+        <p class="text-label">O'qilishi</p>
+        <p class="translit">{{ surah.translit|linebreaksbr }}</p>
+        <p class="text-label">Ma'nosi</p>
+        <p class="muted">{{ surah.meaning|linebreaksbr }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

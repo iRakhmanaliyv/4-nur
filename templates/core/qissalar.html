@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Qissalar — Nur{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow reveal">Ibrat</p>
+    <h1 class="reveal">Qur'on qissalari</h1>
+    <p class="lead reveal">Voqealar emas — saboqlar muhim.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    {% if stories %}
+    <div class="grid grid-2">
+      {% for story in stories %}
+      <article class="card reveal">
+        <h3>{{ story.title }}</h3>
+        <p>{{ story.summary }}</p>
+        {% if story.source %}<p class="muted">Manba: {{ story.source }}</p>{% endif %}
+        <a class="link" href="{% url 'core:qissa_detail' story.slug %}">O'qish</a>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="muted">Qissalar tez kunda qo'shiladi.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

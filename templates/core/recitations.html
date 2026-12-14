@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}O'qishlar — Nur{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow reveal"><a href="{% url 'core:namoz' %}">Namozlar</a></p>
+    <h1 class="reveal">Namoz o'qishlari</h1>
+    <p class="lead reveal">Arabcha matn, o'qilishi va ma'nosi — hammasi bir joyda.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="stack">
+      {% for item in items %}
+      <article class="card reveal">
+        <div class="surah-head">
+          <h2>{{ item.name }}</h2>
+          {% if item.context %}<span class="tag">{{ item.context }}</span>{% endif %}
+        </div>
+        <p class="text-label">Arabcha</p>
+        <p class="arabic" dir="rtl" lang="ar">{{ item.arabic|linebreaksbr }}</p>
+        {% if item.translit %}<p class="text-label">O'qilishi</p><p class="translit">{{ item.translit }}</p>{% endif %}
+        {% if item.meaning %}<p class="text-label">Ma'nosi</p><p class="muted">{{ item.meaning }}</p>{% endif %}
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

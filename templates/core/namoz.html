@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Namozlar — Nur{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow reveal">Namoz</p>
+    <h1 class="reveal">Namoz turlari</h1>
+    <p class="lead reveal">Farz, vojib, sunnat va nafl namozlar — vaqti, rakatlari va tartibi bilan.</p>
+    <div class="hero-actions reveal" style="margin-top:22px">
+      <a class="btn btn-primary" href="{% url 'core:namoz_detail' 'asr' %}">Asrni o'rganish</a>
+      <a class="btn btn-ghost" href="{% url 'core:recitations' %}">O'qishlar</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="box reveal">
+      <strong>Diqqat:</strong> Bu sahifa Hanafiy mazhabi asosida tuzilgan. Arabcha matnlarni
+      bosma Qur'on va ishonchli qo'llanma bilan solishtiring. Fiqhiy tafsilotlar uchun
+      mahalliy olimga murojaat qiling.
+    </div>
+
+    {% for label, items in groups %}
+    <div class="group">
+      <h2 class="group-title reveal">{{ label }}</h2>
+      <div class="grid grid-3">
+        {% for prayer in items %}
+        <article class="card reveal">
+          <h3>{{ prayer.name }}</h3>
+          <p class="prayer-meta">{{ prayer.rakats }}</p>
+          <p>{{ prayer.summary }}</p>
+          <p class="muted">{{ prayer.time }}</p>
+          <a class="link" href="{% url 'core:namoz_detail' prayer.slug %}">Batafsil</a>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+    {% empty %}
+    <p class="muted">Namozlar tez kunda qo'shiladi.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

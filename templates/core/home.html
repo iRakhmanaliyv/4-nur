@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Nur — bilim va ibrat{% endblock %}
+{% block body_class %}home-page{% endblock %}
+
+{% block background %}
+<div class="bg-media bg-media--home">
+  <video class="bg-video" autoplay muted loop playsinline preload="metadata" disablepictureinpicture aria-hidden="true">
+    <source src="{% static 'video/vantage.mp4' %}" type="video/mp4">
+  </video>
+</div>
+{% endblock %}
+
+{% block content %}
+<section class="hero" aria-label="Nur — bilim va ibrat">
+  <div class="hero-content">
+    <p class="eyebrow">Bilim — nur</p>
+    <h1 class="hero-title">
+      <span class="line line-one"><span class="line-reveal">Qalbni yorituvchi</span></span>
+      <span class="line line-two"><span class="line-reveal">bilim va ibrat.</span></span>
+    </h1>
+    <p class="hero-copy">
+      Namozni qadam-baqadam o'rgan,<br>
+      suralarni yodla, mashhur oyatlardan<br>
+      saboq ol — hammasi bir joyda.
+    </p>
+    <a class="primary-cta" href="{% url 'core:namoz_detail' 'asr' %}">
+      <span class="label">Asrni o'rganish</span>
+      <span class="arrow-box" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+          <path d="M2.5 7H11.5M11.5 7L7.5 3M11.5 7L7.5 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+    </a>
+  </div>
+
+  <a class="demo-card" href="{% url 'core:namoz_detail' 'asr' %}" aria-label="Asr namozini o'rganish">
+    <span class="demo-visual">
+      <img src="{% static 'img/vantage-demo.jpg' %}" alt="" loading="lazy">
+      <span class="play" aria-hidden="true">
+        <svg viewBox="0 0 14 16" fill="none">
+          <path d="M2 1.8L12.4 8L2 14.2V1.8Z" fill="currentColor"/>
+        </svg>
+      </span>
+    </span>
+    <span class="watch-button"><span class="watch-button-text">Namozni boshlash</span></span>
+  </a>
+</section>
+
+<section class="section section-intro">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Boshlanish</p>
+      <h2>Qayerdan boshlash</h2>
+      <p>Uchta yo'nalish — bir maqsad: bilimni amalga aylantirish.</p>
+    </div>
+    <div class="grid grid-3">
+      <article class="card reveal">
+        <span class="card-num">01</span>
+        <h3>Namoz</h3>
+        <p>Niyat, tartib, rakatlar va o'qiladigan suralar — sodda tilda.</p>
+        <a class="link" href="{% url 'core:namoz' %}">Boshlash</a>
+      </article>
+      <article class="card reveal">
+        <span class="card-num">02</span>
+        <h3>Suralar</h3>
+        <p>Arabcha matn, o'qilishi va ma'nosi — bir joyda.</p>
+        <a class="link" href="{% url 'core:suralar' %}">O'qish</a>
+      </article>
+      <article class="card reveal">
+        <span class="card-num">03</span>
+        <h3>Oyatlar</h3>
+        <p>Mashhur oyatlar: arabcha matn, o'qilishi va ma'nosi.</p>
+        <a class="link" href="{% url 'core:oyatlar' %}">O'qish</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+{% if surahs %}
+<section class="section section-alt">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Yodlash</p>
+      <h2>Qisqa suralar</h2>
+      <p>Yodlash uchun eng qulay boshlanish.</p>
+    </div>
+    <div class="grid grid-3">
+      {% for surah in surahs %}
+      <article class="card surah-card reveal">
+        <h3>{{ surah.name }}</h3>
+        <p class="arabic-mini" dir="rtl" lang="ar">{{ surah.arabic.0 }}</p>
+        <p class="translit">{{ surah.translit|truncatechars:90 }}</p>
+        <p class="muted">{{ surah.meaning|truncatewords:14 }}</p>
+        <p class="muted small">{{ surah.note }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Qur'on</p>
+      <h2>Mashhur oyatlar</h2>
+      <p>Ko'p o'qiladigan va qalblarga tasalli beruvchi oyatlar.</p>
+    </div>
+    <div class="grid grid-3">
+      {% for ayat in ayats %}
+      <article class="card ayat-card reveal">
+        <p class="eyebrow">{{ ayat.source }}</p>
+        <h3>{{ ayat.title }}</h3>
+        <p class="arabic-mini" dir="rtl" lang="ar">{{ ayat.arabic|truncatechars:90 }}</p>
+        <p class="translit">{{ ayat.translit|truncatechars:90 }}</p>
+        <p class="muted">{{ ayat.meaning|truncatewords:18 }}</p>
+        <a class="link" href="{% url 'core:oyatlar' %}#{{ ayat.slug }}">O'qish</a>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}
